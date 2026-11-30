@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mi-proyecto</title>
+    <title>Latalla | Catálogo de Perfumes</title>
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <header>
+        <h1>Latalla</h1>
+        <p>Catálogo exclusivo de fragancias y esencias seleccionadas.</p>
+      </header>
+
+      <main>
+        <section>
+          <h2>Nuestros Perfumes</h2>
+          <button id="btn-mostrar">Ver catálogo</button>
+          <p id="lista-perfumes"></p>
+        </section>
+      </main>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
