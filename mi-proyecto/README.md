@@ -1,29 +1,75 @@
-# Proyecto TypeScript
+# LaTalla - Catálogo de Perfumes
 
-Proyecto creado para aprender y practicar **TypeScript**, utilizando **Vite** como entorno de desarrollo.
+Aplicación frontend desarrollada con Vite y TypeScript para gestionar y visualizar un catálogo de perfumes.
 
 ## Tecnologías utilizadas
 
-- TypeScript
-- Vite
 - HTML
 - CSS
-- Node.js
-- npm
+- TypeScript
+- Vite
 
-## Instalación
+## Modelos de datos
 
-Clonar el repositorio:
+Los modelos se encuentran organizados dentro de `src/models/`.
 
-```bash
-git clone URL_DEL_REPOSITORIO
+### Perfume
+
+Representa un perfume del catálogo. Contiene información como nombre, precio, stock, volumen, descripción y estado.
+
+Se relaciona con las entidades `Marca` y `Categoria`.
+
+### Marca
+
+Representa la marca fabricante del perfume. Contiene un identificador, nombre y país de origen.
+
+### Categoria
+
+Representa la categoría a la que pertenece un perfume.
+
+### EstadoPerfume
+
+Es un Type Alias que utiliza una unión de literales para limitar los estados posibles de un perfume:
+
+- `disponible`
+- `sin-stock`
+- `discontinuado`
+
+## Relaciones entre entidades
+
+La interfaz `Perfume` utiliza composición para incorporar objetos de tipo `Marca` y `Categoria`.
+
+De esta manera, cada perfume tiene asociada una marca y una categoría.
+
+## Colección de perfumes
+
+Se utiliza un array tipado `Perfume[]` que contiene los perfumes del catálogo.
+
+La función `listarPerfumes()` utiliza el método `map()` para obtener los nombres de los perfumes y devolverlos como una cadena de texto.
+
+## DTO y Mapper
+
+Se utiliza la interfaz `NuevoPerfumeDTO` para representar los datos necesarios para crear un nuevo perfume.
+
+A diferencia de `Perfume`, el DTO no incluye el identificador, ya que este se asigna al crear la entidad.
+
+La función `crearPerfume()` recibe los datos del DTO y un identificador, y devuelve un objeto compatible con la interfaz `Perfume`.
+
+## Estructura del proyecto
+
+```text
+src/
+├── models/
+│   ├── perfume.ts
+│   ├── marca.ts
+│   └── categoria.ts
+├── mappers/
+│   └── perfume.mapper.ts
+├── main.ts
+└── style.css
 ```
 
-Ingresar a la carpeta del proyecto:
-
-```bash
-cd mi-proyecto
-```
+## Instalación y ejecución
 
 Instalar las dependencias:
 
@@ -31,35 +77,18 @@ Instalar las dependencias:
 npm install
 ```
 
-## Ejecutar el proyecto
-
 Iniciar el servidor de desarrollo:
 
 ```bash
 npm run dev
 ```
 
-Abrir en el navegador la dirección que proporciona Vite, generalmente:
+Compilar el proyecto para producción:
 
-```text
-http://localhost:5173/
+```bash
+npm run build
 ```
 
-## Estructura del proyecto
+---
 
-```text
-mi-proyecto/
-├── public/
-├── src/
-│   ├── main.ts
-│   ├── style.css
-│   └── counter.ts
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
-```
-
-## Objetivo
-
-El objetivo de este proyecto es incorporar los fundamentos de TypeScript y aprender a utilizar sus herramientas y características para desarrollar aplicaciones web.
+Proyecto correspondiente a la Preentrega 2 de TypeScript.
